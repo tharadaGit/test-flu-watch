@@ -9,6 +9,7 @@
 
 ```bash
 pip install -e ".[dev]"   # pytest と ruff を入れる
+python scripts/fetch_flu.py  # 今シーズンのデータを取得して site/data/flu.json を作る
 pytest                    # テスト
 ruff check .              # リント
 ruff format .             # 整形
