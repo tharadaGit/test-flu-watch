@@ -33,6 +33,23 @@
       </details>
     </section>
 
+    <section class="card" id="compare" hidden>
+      <div class="card-head">
+        <h2>前シーズンと比べる <span class="unit">定点当たり報告数</span></h2>
+        <div class="seg" role="group" aria-label="地域を選ぶ">
+          <button type="button" data-region="ibaraki" aria-pressed="true">茨城県</button>
+          <button type="button" data-region="national" aria-pressed="false">全国</button>
+        </div>
+      </div>
+      <ul class="legend" aria-hidden="true">
+        <li><span class="swatch s-ibaraki" id="compare-swatch"></span><span id="compare-cur">今シーズン</span></li>
+        <li><span class="swatch s-prev"></span><span id="compare-prev">前シーズン</span></li>
+      </ul>
+      <div class="chart" id="compare-chart"></div>
+      <p class="sub">横軸はシーズン（9月〜翌年8月）の週。同じ時期どうしを重ねています。</p>
+      <p class="sub" id="compare-note" hidden>前シーズンには2025年第15週より前の週が含まれます。定点の基準が変わったため、単純には比べられません。</p>
+    </section>
+
     <section class="notes">
       <h2>見かた</h2>
       <ul>

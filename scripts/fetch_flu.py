@@ -30,7 +30,12 @@ SOURCE_PAGE = "https://id-info.jihs.go.jp/surveillance/idwr/index.html"
 DISEASE = "インフルエンザ"
 REGIONS = {"national": "総数", "ibaraki": "茨城県"}
 JST = timezone(timedelta(hours=9))
-DEFAULT_OUTPUT = Path(__file__).resolve().parent.parent / "site" / "data" / "flu.json"
+ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_OUTPUT = ROOT / "site" / "data" / "flu.json"
+# 終わったシーズンは値がほぼ変わらないので、一度取得したら保存して使い回す
+ARCHIVE_DIR = ROOT / "data" / "archive"
+# 2025年第15週に定点の基準が変わった。これより前に始まったシーズンとは単純に比べられない
+BASELINE_CHANGE = (2025, 15)
 
 # 例: 2026年47週(11月16日〜11月22日)  ※チルダは全角・波ダッシュの両方がある
 PERIOD_RE = re.compile(
@@ -111,10 +116,11 @@ def csv_url(year: int, week: int) -> str:
 
 
 def build_dataset(fetch: Fetch, start: tuple[int, int], generated_at: str) -> dict:
-    """start の週から、データがない週に当たるまで順に取得してまとめる。"""
+    """start の週から、データがない週かシーズンの終わりまで順に取得してまとめる。"""
     weeks = []
     year, week = start
-    for _ in range(60):  # 1シーズンは最大53週。念のため上限を置く
+    end = (start[0] + 1, SEASON_START_WEEK)  # 翌年の第36週からは次のシーズン
+    while (year, week) < end:
         raw = fetch(year, week)
         if raw is None:
             break
@@ -125,7 +131,7 @@ def build_dataset(fetch: Fetch, start: tuple[int, int], generated_at: str) -> di
     return {
         "generated_at": generated_at,
         "source": SOURCE_PAGE,
-        "season": f"{start[0]}/{(start[0] + 1) % 100:02d}",
+        "season": season_label(start[0]),
         "thresholds": {"epidemic": EPIDEMIC_START, "advisory": ADVISORY, "warning": WARNING},
         "latest": weeks[-1],
         "weeks": weeks,
@@ -143,6 +149,33 @@ def build_season(fetch: Fetch, today: date, generated_at: str) -> dict:
         if not 0 <= today.isocalendar()[1] - SEASON_START_WEEK <= FALLBACK_WEEKS:
             raise
         return build_dataset(fetch, (start[0] - 1, SEASON_START_WEEK), generated_at)
+
+
+def season_label(start_year: int) -> str:
+    return f"{start_year}/{(start_year + 1) % 100:02d}"
+
+
+def load_previous(fetch: Fetch, start_year: int, archive_dir: Path) -> dict:
+    """start_year に始まったシーズンを、保存済みならファイルから、なければ取得して保存する。"""
+    path = archive_dir / f"{season_label(start_year).replace('/', '-')}.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    data = build_dataset(fetch, (start_year, SEASON_START_WEEK), "")
+    archived = {"season": data["season"], "weeks": data["weeks"]}
+    archive_dir.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(archived, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return archived
+
+
+def with_previous(current: dict, fetch: Fetch, archive_dir: Path) -> dict:
+    """今シーズンのデータに前シーズンを添える。前シーズンが取れなくてもページは出す。"""
+    start_year = int(current["season"][:4]) - 1
+    try:
+        prev = load_previous(fetch, start_year, archive_dir)
+    except RuntimeError:
+        return {**current, "previous": None}
+    comparable = (start_year, SEASON_START_WEEK) >= BASELINE_CHANGE
+    return {**current, "previous": {**prev, "comparable": comparable}}
 
 
 def http_fetch(year: int, week: int, retries: int = 3) -> bytes | None:
@@ -169,6 +202,7 @@ def main(argv: list[str]) -> None:
     output = Path(argv[1]) if len(argv) > 1 else DEFAULT_OUTPUT
     now = datetime.now(JST)
     data = build_season(http_fetch, now.date(), now.isoformat(timespec="seconds"))
+    data = with_previous(data, http_fetch, ARCHIVE_DIR)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     latest = data["latest"]
@@ -177,6 +211,8 @@ def main(argv: list[str]) -> None:
         f"最新 {latest['year']}年第{latest['week']}週 "
         f"全国 {latest['national']['per_sentinel']} / 茨城 {latest['ibaraki']['per_sentinel']}"
     )
+    if data["previous"]:
+        print(f"前シーズン {data['previous']['season']}: {len(data['previous']['weeks'])}週分")
 
 
 if __name__ == "__main__":

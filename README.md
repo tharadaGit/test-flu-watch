@@ -25,5 +25,6 @@ python -m http.server -d site 8000  # http://localhost:8000 で表示を確認
 |---|---|
 | `scripts/` | データ取得・整形（Python、標準ライブラリのみ） |
 | `tests/` | テスト。`tests/fixtures/` に小さな見本データ |
+| `data/archive/` | 終わったシーズンのデータの保存（前シーズンとの比較に使う。自動で作られる） |
 | `site/` | 公開するページ。`site/data/flu.json` は自動生成 |
 | `docs/plan.md` | 計画と進み具合 |

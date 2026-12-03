@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T17:22:35+09:00",
+ "generated_at": "2026-12-03T17:50:11+09:00",
  "source": "https://id-info.jihs.go.jp/surveillance/idwr/index.html",
  "season": "2026/27",
  "thresholds": {
@@ -216,5 +216,843 @@
     "level": "advisory"
    }
   }
- ]
+ ],
+ "previous": {
+  "season": "2025/26",
+  "weeks": [
+   {
+    "year": 2025,
+    "week": 36,
+    "start": "2025-09-01",
+    "end": "2025-09-07",
+    "national": {
+     "count": 1949,
+     "per_sentinel": 0.5,
+     "level": "none"
+    },
+    "ibaraki": {
+     "count": 11,
+     "per_sentinel": 0.16,
+     "level": "none"
+    }
+   },
+   {
+    "year": 2025,
+    "week": 37,
+    "start": "2025-09-08",
+    "end": "2025-09-14",
+    "national": {
+     "count": 2732,
+     "per_sentinel": 0.72,
+     "level": "none"
+    },
+    "ibaraki": {
+     "count": 22,
+     "per_sentinel": 0.32,
+     "level": "none"
+    }
+   },
+   {
+    "year": 2025,
+    "week": 38,
+    "start": "2025-09-15",
+    "end": "2025-09-21",
+    "national": {
+     "count": 3073,
+     "per_sentinel": 0.8,
+     "level": "none"
+    },
+    "ibaraki": {
+     "count": 44,
+     "per_sentinel": 0.67,
+     "level": "none"
+    }
+   },
+   {
+    "year": 2025,
+    "week": 39,
+    "start": "2025-09-22",
+    "end": "2025-09-28",
+    "national": {
+     "count": 4030,
+     "per_sentinel": 1.04,
+     "level": "epidemic"
+    },
+    "ibaraki": {
+     "count": 73,
+     "per_sentinel": 1.07,
+     "level": "epidemic"
+    }
+   },
+   {
+    "year": 2025,
+    "week": 40,
+    "start": "2025-09-29",
+    "end": "2025-10-05",
+    "national": {
+     "count": 6013,
+     "per_sentinel": 1.56,
+     "level": "epidemic"
+    },
+    "ibaraki": {
+     "count": 141,
+     "per_sentinel": 2.07,
+     "level": "epidemic"
+    }
+   },
+   {
+    "year": 2025,
+    "week": 41,
+    "start": "2025-10-06",
+    "end": "2025-10-12",
+    "national": {
+     "count": 9074,
+     "per_sentinel": 2.36,
+     "level": "epidemic"
+    },
+    "ibaraki": {
+     "count": 108,
+     "per_sentinel": 1.59,
+     "level": "epidemic"
+    }
+   },
+   {
+    "year": 2025,
+    "week": 42,
+    "start": "2025-10-13",
+    "end": "2025-10-19",
+    "national": {
+     "count": 12576,
+     "per_sentinel": 3.26,
+     "level": "epidemic"
+    },
+    "ibaraki": {
+     "count": 168,
+     "per_sentinel": 2.47,
+     "level": "epidemic"
+    }
+   },
+   {
+    "year": 2025,
+    "week": 43,
+    "start": "2025-10-20",
+    "end": "2025-10-26",
+    "national": {
+     "count": 24276,
+     "per_sentinel": 6.29,
+     "level": "epidemic"
+    },
+    "ibaraki": {
+     "count": 369,
+     "per_sentinel": 5.43,
+     "level": "epidemic"
+    }
+   },
+   {
+    "year": 2025,
+    "week": 44,
+    "start": "2025-10-27",
+    "end": "2025-11-02",
+    "national": {
+     "count": 57424,
+     "per_sentinel": 14.9,
+     "level": "advisory"
+    },
+    "ibaraki": {
+     "count": 1016,
+     "per_sentinel": 14.94,
+     "level": "advisory"
+    }
+   },
+   {
+    "year": 2025,
+    "week": 45,
+    "start": "2025-11-03",
+    "end": "2025-11-09",
+    "national": {
+     "count": 84183,
+     "per_sentinel": 21.82,
+     "level": "advisory"
+    },
+    "ibaraki": {
+     "count": 1557,
+     "per_sentinel": 22.9,
+     "level": "advisory"
+    }
+   },
+   {
+    "year": 2025,
+    "week": 46,
+    "start": "2025-11-10",
+    "end": "2025-11-16",
+    "national": {
+     "count": 145526,
+     "per_sentinel": 37.73,
+     "level": "warning"
+    },
+    "ibaraki": {
+     "count": 2988,
+     "per_sentinel": 43.94,
+     "level": "warning"
+    }
+   },
+   {
+    "year": 2025,
+    "week": 47,
+    "start": "2025-11-17",
+    "end": "2025-11-23",
+    "national": {
+     "count": 196895,
+     "per_sentinel": 51.12,
+     "level": "warning"
+    },
+    "ibaraki": {
+     "count": 3940,
+     "per_sentinel": 57.94,
+     "level": "warning"
+    }
+   },
+   {
+    "year": 2025,
+    "week": 48,
+    "start": "2025-11-24",
+    "end": "2025-11-30",
+    "national": {
+     "count": 173380,
+     "per_sentinel": 44.99,
+     "level": "warning"
+    },
+    "ibaraki": {
+     "count": 3977,
+     "per_sentinel": 58.49,
+     "level": "warning"
+    }
+   },
+   {
+    "year": 2025,
+    "week": 49,
+    "start": "2025-12-01",
+    "end": "2025-12-07",
+    "national": {
+     "count": 148314,
+     "per_sentinel": 38.51,
+     "level": "warning"
+    },
+    "ibaraki": {
+     "count": 2570,
+     "per_sentinel": 38.36,
+     "level": "warning"
+    }
+   },
+   {
+    "year": 2025,
+    "week": 50,
+    "start": "2025-12-08",
+    "end": "2025-12-14",
+    "national": {
+     "count": 142434,
+     "per_sentinel": 36.96,
+     "level": "warning"
+    },
+    "ibaraki": {
+     "count": 2378,
+     "per_sentinel": 35.49,
+     "level": "warning"
+    }
+   },
+   {
+    "year": 2025,
+    "week": 51,
+    "start": "2025-12-15",
+    "end": "2025-12-21",
+    "national": {
+     "count": 126127,
+     "per_sentinel": 32.73,
+     "level": "warning"
+    },
+    "ibaraki": {
+     "count": 2305,
+     "per_sentinel": 34.4,
+     "level": "warning"
+    }
+   },
+   {
+    "year": 2025,
+    "week": 52,
+    "start": "2025-12-22",
+    "end": "2025-12-28",
+    "national": {
+     "count": 87534,
+     "per_sentinel": 22.77,
+     "level": "advisory"
+    },
+    "ibaraki": {
+     "count": 1710,
+     "per_sentinel": 25.52,
+     "level": "advisory"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 1,
+    "start": "2025-12-29",
+    "end": "2026-01-04",
+    "national": {
+     "count": 33217,
+     "per_sentinel": 10.35,
+     "level": "advisory"
+    },
+    "ibaraki": {
+     "count": 970,
+     "per_sentinel": 17.64,
+     "level": "advisory"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 2,
+    "start": "2026-01-05",
+    "end": "2026-01-11",
+    "national": {
+     "count": 39996,
+     "per_sentinel": 10.54,
+     "level": "advisory"
+    },
+    "ibaraki": {
+     "count": 764,
+     "per_sentinel": 11.4,
+     "level": "advisory"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 3,
+    "start": "2026-01-12",
+    "end": "2026-01-18",
+    "national": {
+     "count": 43027,
+     "per_sentinel": 11.33,
+     "level": "advisory"
+    },
+    "ibaraki": {
+     "count": 841,
+     "per_sentinel": 12.55,
+     "level": "advisory"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 4,
+    "start": "2026-01-19",
+    "end": "2026-01-25",
+    "national": {
+     "count": 63326,
+     "per_sentinel": 16.64,
+     "level": "advisory"
+    },
+    "ibaraki": {
+     "count": 1294,
+     "per_sentinel": 19.31,
+     "level": "advisory"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 5,
+    "start": "2026-01-26",
+    "end": "2026-02-01",
+    "national": {
+     "count": 114291,
+     "per_sentinel": 30.03,
+     "level": "warning"
+    },
+    "ibaraki": {
+     "count": 2509,
+     "per_sentinel": 37.45,
+     "level": "warning"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 6,
+    "start": "2026-02-02",
+    "end": "2026-02-08",
+    "national": {
+     "count": 164744,
+     "per_sentinel": 43.34,
+     "level": "warning"
+    },
+    "ibaraki": {
+     "count": 3687,
+     "per_sentinel": 55.03,
+     "level": "warning"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 7,
+    "start": "2026-02-09",
+    "end": "2026-02-15",
+    "national": {
+     "count": 157713,
+     "per_sentinel": 41.44,
+     "level": "warning"
+    },
+    "ibaraki": {
+     "count": 3166,
+     "per_sentinel": 47.25,
+     "level": "warning"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 8,
+    "start": "2026-02-16",
+    "end": "2026-02-22",
+    "national": {
+     "count": 131200,
+     "per_sentinel": 34.54,
+     "level": "warning"
+    },
+    "ibaraki": {
+     "count": 2408,
+     "per_sentinel": 35.94,
+     "level": "warning"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 9,
+    "start": "2026-02-23",
+    "end": "2026-03-01",
+    "national": {
+     "count": 86175,
+     "per_sentinel": 22.66,
+     "level": "advisory"
+    },
+    "ibaraki": {
+     "count": 1436,
+     "per_sentinel": 21.43,
+     "level": "advisory"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 10,
+    "start": "2026-03-02",
+    "end": "2026-03-08",
+    "national": {
+     "count": 54516,
+     "per_sentinel": 14.33,
+     "level": "advisory"
+    },
+    "ibaraki": {
+     "count": 798,
+     "per_sentinel": 11.91,
+     "level": "advisory"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 11,
+    "start": "2026-03-09",
+    "end": "2026-03-15",
+    "national": {
+     "count": 44322,
+     "per_sentinel": 11.66,
+     "level": "advisory"
+    },
+    "ibaraki": {
+     "count": 621,
+     "per_sentinel": 9.27,
+     "level": "epidemic"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 12,
+    "start": "2026-03-16",
+    "end": "2026-03-22",
+    "national": {
+     "count": 37043,
+     "per_sentinel": 9.75,
+     "level": "epidemic"
+    },
+    "ibaraki": {
+     "count": 483,
+     "per_sentinel": 7.21,
+     "level": "epidemic"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 13,
+    "start": "2026-03-23",
+    "end": "2026-03-29",
+    "national": {
+     "count": 24536,
+     "per_sentinel": 6.46,
+     "level": "epidemic"
+    },
+    "ibaraki": {
+     "count": 313,
+     "per_sentinel": 4.67,
+     "level": "epidemic"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 14,
+    "start": "2026-03-30",
+    "end": "2026-04-05",
+    "national": {
+     "count": 12086,
+     "per_sentinel": 3.21,
+     "level": "epidemic"
+    },
+    "ibaraki": {
+     "count": 121,
+     "per_sentinel": 1.81,
+     "level": "epidemic"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 15,
+    "start": "2026-04-06",
+    "end": "2026-04-12",
+    "national": {
+     "count": 5444,
+     "per_sentinel": 1.46,
+     "level": "epidemic"
+    },
+    "ibaraki": {
+     "count": 64,
+     "per_sentinel": 0.96,
+     "level": "none"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 16,
+    "start": "2026-04-13",
+    "end": "2026-04-19",
+    "national": {
+     "count": 3457,
+     "per_sentinel": 0.92,
+     "level": "none"
+    },
+    "ibaraki": {
+     "count": 40,
+     "per_sentinel": 0.6,
+     "level": "none"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 17,
+    "start": "2026-04-20",
+    "end": "2026-04-26",
+    "national": {
+     "count": 2295,
+     "per_sentinel": 0.61,
+     "level": "none"
+    },
+    "ibaraki": {
+     "count": 29,
+     "per_sentinel": 0.43,
+     "level": "none"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 18,
+    "start": "2026-04-27",
+    "end": "2026-05-03",
+    "national": {
+     "count": 1500,
+     "per_sentinel": 0.41,
+     "level": "none"
+    },
+    "ibaraki": {
+     "count": 16,
+     "per_sentinel": 0.24,
+     "level": "none"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 19,
+    "start": "2026-05-04",
+    "end": "2026-05-10",
+    "national": {
+     "count": 662,
+     "per_sentinel": 0.18,
+     "level": "none"
+    },
+    "ibaraki": {
+     "count": 10,
+     "per_sentinel": 0.15,
+     "level": "none"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 20,
+    "start": "2026-05-11",
+    "end": "2026-05-17",
+    "national": {
+     "count": 527,
+     "per_sentinel": 0.14,
+     "level": "none"
+    },
+    "ibaraki": {
+     "count": 4,
+     "per_sentinel": 0.06,
+     "level": "none"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 21,
+    "start": "2026-05-18",
+    "end": "2026-05-24",
+    "national": {
+     "count": 346,
+     "per_sentinel": 0.09,
+     "level": "none"
+    },
+    "ibaraki": {
+     "count": 16,
+     "per_sentinel": 0.24,
+     "level": "none"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 22,
+    "start": "2026-05-25",
+    "end": "2026-05-31",
+    "national": {
+     "count": 261,
+     "per_sentinel": 0.07,
+     "level": "none"
+    },
+    "ibaraki": {
+     "count": 10,
+     "per_sentinel": 0.15,
+     "level": "none"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 23,
+    "start": "2026-06-01",
+    "end": "2026-06-07",
+    "national": {
+     "count": 239,
+     "per_sentinel": 0.06,
+     "level": "none"
+    },
+    "ibaraki": {
+     "count": 8,
+     "per_sentinel": 0.12,
+     "level": "none"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 24,
+    "start": "2026-06-08",
+    "end": "2026-06-14",
+    "national": {
+     "count": 272,
+     "per_sentinel": 0.07,
+     "level": "none"
+    },
+    "ibaraki": {
+     "count": 16,
+     "per_sentinel": 0.24,
+     "level": "none"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 25,
+    "start": "2026-06-15",
+    "end": "2026-06-21",
+    "national": {
+     "count": 251,
+     "per_sentinel": 0.07,
+     "level": "none"
+    },
+    "ibaraki": {
+     "count": 3,
+     "per_sentinel": 0.04,
+     "level": "none"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 26,
+    "start": "2026-06-22",
+    "end": "2026-06-28",
+    "national": {
+     "count": 310,
+     "per_sentinel": 0.08,
+     "level": "none"
+    },
+    "ibaraki": {
+     "count": 3,
+     "per_sentinel": 0.04,
+     "level": "none"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 27,
+    "start": "2026-06-29",
+    "end": "2026-07-05",
+    "national": {
+     "count": 446,
+     "per_sentinel": 0.12,
+     "level": "none"
+    },
+    "ibaraki": {
+     "count": 2,
+     "per_sentinel": 0.03,
+     "level": "none"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 28,
+    "start": "2026-07-06",
+    "end": "2026-07-12",
+    "national": {
+     "count": 486,
+     "per_sentinel": 0.13,
+     "level": "none"
+    },
+    "ibaraki": {
+     "count": 11,
+     "per_sentinel": 0.16,
+     "level": "none"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 29,
+    "start": "2026-07-13",
+    "end": "2026-07-19",
+    "national": {
+     "count": 749,
+     "per_sentinel": 0.2,
+     "level": "none"
+    },
+    "ibaraki": {
+     "count": 17,
+     "per_sentinel": 0.25,
+     "level": "none"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 30,
+    "start": "2026-07-20",
+    "end": "2026-07-26",
+    "national": {
+     "count": 886,
+     "per_sentinel": 0.24,
+     "level": "none"
+    },
+    "ibaraki": {
+     "count": 31,
+     "per_sentinel": 0.46,
+     "level": "none"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 31,
+    "start": "2026-07-27",
+    "end": "2026-08-02",
+    "national": {
+     "count": 1384,
+     "per_sentinel": 0.37,
+     "level": "none"
+    },
+    "ibaraki": {
+     "count": 41,
+     "per_sentinel": 0.6,
+     "level": "none"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 32,
+    "start": "2026-08-03",
+    "end": "2026-08-09",
+    "national": {
+     "count": 1926,
+     "per_sentinel": 0.52,
+     "level": "none"
+    },
+    "ibaraki": {
+     "count": 35,
+     "per_sentinel": 0.52,
+     "level": "none"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 33,
+    "start": "2026-08-10",
+    "end": "2026-08-16",
+    "national": {
+     "count": 2417,
+     "per_sentinel": 0.69,
+     "level": "none"
+    },
+    "ibaraki": {
+     "count": 56,
+     "per_sentinel": 0.85,
+     "level": "none"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 34,
+    "start": "2026-08-17",
+    "end": "2026-08-23",
+    "national": {
+     "count": 4094,
+     "per_sentinel": 1.11,
+     "level": "epidemic"
+    },
+    "ibaraki": {
+     "count": 120,
+     "per_sentinel": 1.76,
+     "level": "epidemic"
+    }
+   },
+   {
+    "year": 2026,
+    "week": 35,
+    "start": "2026-08-24",
+    "end": "2026-08-30",
+    "national": {
+     "count": 6543,
+     "per_sentinel": 1.76,
+     "level": "epidemic"
+    },
+    "ibaraki": {
+     "count": 141,
+     "per_sentinel": 2.1,
+     "level": "epidemic"
+    }
+   }
+  ],
+  "comparable": true
+ }
 }

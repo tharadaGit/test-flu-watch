@@ -35,6 +35,34 @@ function rightMargin(labels, fontSize) {
   return Math.ceil(9 + Math.max(0, ...labels.map((t) => textWidth(t, fontSize))) + 4);
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+const utc = (iso) => Date.parse(`${iso}T00:00:00Z`);
+
+// シーズン開始の週（月曜の日付）から i 週後の月曜日
+function weekStart(startIso, i) {
+  return new Date(utc(startIso) + 7 * i * DAY_MS).toISOString().slice(0, 10);
+}
+
+// 横軸の月の目盛り。週の真ん中（木曜）が新しい月に入った週に置く
+function monthTicks(startIso, n) {
+  const ticks = [];
+  let prev = null;
+  for (let i = 0; i < n; i++) {
+    const month = new Date(utc(startIso) + (7 * i + 3) * DAY_MS).getUTCMonth() + 1;
+    if (month !== prev) ticks.push({ i, label: `${month}月` });
+    prev = month;
+  }
+  return ticks;
+}
+
 if (typeof module !== "undefined") {
-  module.exports = { niceMax, deltaDir, spreadLabels, textWidth, rightMargin };
+  module.exports = {
+    niceMax,
+    deltaDir,
+    spreadLabels,
+    textWidth,
+    rightMargin,
+    weekStart,
+    monthTicks,
+  };
 }

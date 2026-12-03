@@ -8,6 +8,7 @@
   --grid: #ececea;
   --series-national: #257de0;
   --series-ibaraki: #f47230;
+  --series-prev: #8c8c8c; /* 前シーズン：色ではなく灰色の点線で「比べる相手」と分かるようにする */
   --status-none: #8a8a8a;
   --status-epidemic: #fbb315;
   --status-advisory: #f18a59;
@@ -26,6 +27,7 @@
     --grid: #2a2a2a;
     --series-national: #338ced;
     --series-ibaraki: #e76624;
+    --series-prev: #7f7f7f;
     --status-none: #8a8a8a;
     --up: #f08a8a;
     --down: #5fd06f;
@@ -41,6 +43,7 @@
   --grid: #2a2a2a;
   --series-national: #338ced;
   --series-ibaraki: #e76624;
+  --series-prev: #7f7f7f;
   --up: #f08a8a;
   --down: #5fd06f;
 }
@@ -75,6 +78,8 @@ a { color: var(--series-national); }
 .delta.up { color: var(--up); }
 .delta.down { color: var(--down); }
 .delta.flat { color: var(--text-2); }
+.tile .last-season { font-size: 0.8rem; margin: 0; color: var(--text-2);
+  font-variant-numeric: tabular-nums; }
 
 .badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.8rem;
   font-weight: 600; margin-top: 6px; }
@@ -85,14 +90,24 @@ a { color: var(--series-national); }
 .lv-warning .dot { background: var(--status-warning); }
 
 .card, .notes { padding: 14px; margin-bottom: 16px; }
-.legend { list-style: none; display: flex; gap: 16px; padding: 0; margin: 0 0 4px;
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 0; margin: 0 0 4px;
   font-size: 0.8rem; color: var(--text-2); }
-.legend li { display: flex; align-items: center; gap: 6px; }
+.legend li { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .swatch { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
 .s-national { background: var(--series-national); }
 .s-ibaraki { background: var(--series-ibaraki); }
+.s-prev { background: repeating-linear-gradient(90deg, var(--series-prev) 0 4px, transparent 4px 7px); }
 
 .chart { position: relative; touch-action: pan-y; }
+.card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; }
+.card-head h2 { margin: 0; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.seg button { font: inherit; font-size: 0.85rem; padding: 6px 14px; border: 0; cursor: pointer;
+  background: var(--surface); color: var(--text-2); min-height: 36px; }
+.seg button + button { border-left: 1px solid var(--border); }
+.seg button[aria-pressed="true"] { background: var(--text); color: var(--surface); font-weight: 600; }
+.seg button:focus-visible { outline: 2px solid var(--series-national); outline-offset: -2px; }
 .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
 .chart text { fill: var(--text-2); font-size: 11px; font-variant-numeric: tabular-nums; }
 .chart .grid { stroke: var(--grid); stroke-width: 1; }
@@ -104,6 +119,9 @@ a { color: var(--series-national); }
 .chart .pt { stroke: var(--surface); stroke-width: 2; }
 .chart .pt.national { fill: var(--series-national); }
 .chart .pt.ibaraki { fill: var(--series-ibaraki); }
+.chart .line.prev { stroke: var(--series-prev); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.chart .pt.prev { fill: var(--series-prev); }
+.chart .mark-label { font-size: 11px; fill: var(--text-2); }
 .chart .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 .chart .end-label { font-size: 11px; font-weight: 600; fill: var(--text); }
 .chart .cross { stroke: var(--text-2); stroke-width: 1; }

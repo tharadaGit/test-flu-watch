@@ -9,6 +9,7 @@
 
 ## 構成
 - `scripts/fetch_flu.py`：JIHS の IDWR 速報 teiten.csv（Shift_JIS）を第36週から順に取得し `site/data/flu.json` を作る。標準ライブラリだけ。実行: `python scripts/fetch_flu.py`
+- `data/archive/`：終わったシーズンの保存（`前シーズン.json`）。無ければ `fetch_flu.py` が1回だけ取得して作り、以後は使い回す
 - `site/`：GitHub Pages で公開する静的ページ。`app.js` が `data/flu.json` を読み、SVG でグラフを描く（ブラウザから JIHS を直接読まない。CORS のため）
 - `tests/fixtures/`：テスト用の小さな見本データ。実データ丸ごとは置かない
 

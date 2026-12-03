@@ -9,9 +9,11 @@ from fetch_flu import (
     build_season,
     csv_url,
     http_fetch,
+    load_previous,
     next_week,
     parse_teiten,
     season_start,
+    with_previous,
 )
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -152,3 +154,71 @@ def test_http_fetch_gives_up_after_retries(monkeypatch):
     monkeypatch.setattr(fetch_flu.time, "sleep", lambda s: None)
     with pytest.raises(ConnectionResetError):
         http_fetch(2026, 47)
+
+
+def test_load_previous_fetches_once_and_reuses_archive(tmp_path):
+    files = {(2025, 36): load("2026-47-teiten.csv")}
+    calls = []
+
+    def fake_fetch(year, week):
+        calls.append((year, week))
+        return files.get((year, week))
+
+    prev = load_previous(fake_fetch, 2025, tmp_path)
+    assert prev["season"] == "2025/26"
+    assert len(prev["weeks"]) == 1
+    assert (tmp_path / "2025-26.json").exists()
+
+    calls.clear()
+    again = load_previous(fake_fetch, 2025, tmp_path)
+    assert calls == []  # 2回目は保存したファイルを使い、JIHS に取りに行かない
+    assert again == prev
+
+
+def test_with_previous_attaches_previous_season_and_comparability(tmp_path):
+    files = {(2025, 36): load("2026-47-teiten.csv"), (2026, 36): load("2026-47-teiten.csv")}
+
+    def fetch(y, w):
+        return files.get((y, w))
+
+    current = build_dataset(fetch, (2026, 36), "x")
+    data = with_previous(current, fetch, tmp_path)
+    assert data["previous"]["season"] == "2025/26"
+    # 2025/26 は定点の基準が変わった（2025年第15週）あとなので、そのまま比べられる
+    assert data["previous"]["comparable"] is True
+
+
+def test_previous_season_before_baseline_change_is_marked(tmp_path):
+    files = {(2024, 36): load("2026-47-teiten.csv"), (2025, 36): load("2026-47-teiten.csv")}
+
+    def fetch(y, w):
+        return files.get((y, w))
+
+    current = build_dataset(fetch, (2025, 36), "x")
+    data = with_previous(current, fetch, tmp_path)
+    assert data["previous"]["season"] == "2024/25"
+    assert data["previous"]["comparable"] is False
+
+
+def test_with_previous_keeps_page_working_when_previous_is_missing(tmp_path):
+    files = {(2026, 36): load("2026-47-teiten.csv")}
+
+    def fetch(y, w):
+        return files.get((y, w))
+
+    data = with_previous(build_dataset(fetch, (2026, 36), "x"), fetch, tmp_path)
+    assert data["previous"] is None
+
+
+def test_build_dataset_stops_at_end_of_season():
+    # 次のシーズンの週も公開されていても、第35週で止める（2025/26 は52週）
+    raw = load("2026-47-teiten.csv")
+    calls = []
+
+    def fetch(year, week):
+        calls.append((year, week))
+        return raw
+
+    data = build_dataset(fetch, (2025, 36), "x")
+    assert len(data["weeks"]) == 52
+    assert calls[-1] == (2026, 35)
