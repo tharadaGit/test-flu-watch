@@ -35,6 +35,16 @@ function rightMargin(labels, fontSize) {
   return Math.ceil(9 + Math.max(0, ...labels.map((t) => textWidth(t, fontSize))) + 4);
 }
 
+// 右端ラベルを出すか、と右余白。グラフの幅が狭い（スマホ）ときはラベルを出さず、
+// 線を広く見せる（値はタイルに、線の区別は凡例にある）
+const NARROW_CHART = 520;
+const MIN_RIGHT = 12;
+function endLabelMargin(edgeLabels, fontSize, chartWidth) {
+  const show = chartWidth >= NARROW_CHART;
+  if (!show || edgeLabels.length === 0) return { show, right: MIN_RIGHT };
+  return { show, right: rightMargin(edgeLabels, fontSize) };
+}
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 const utc = (iso) => Date.parse(`${iso}T00:00:00Z`);
 
@@ -64,5 +74,6 @@ if (typeof module !== "undefined") {
     rightMargin,
     weekStart,
     monthTicks,
+    endLabelMargin,
   };
 }

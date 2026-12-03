@@ -78,9 +78,16 @@ function renderLineChart(container, opts) {
   const W = Math.max(container.clientWidth, 280);
   // スマホでは 240px、PC では横幅に合わせて最大 360px まで高くする
   const H = Math.round(Math.min(360, Math.max(240, W * 0.42)));
-  const ends = series.filter((s) => s.endLabel);
-  const right = Math.max(16, rightMargin(ends.map((s) => s.endLabel), LABEL_FONT));
-  const m = { top: 12, right, bottom: 26, left: 30 };
+  const lastIdx = (s) => s.values.findLastIndex((v) => v !== undefined);
+  // 右端まで届いた線のラベルだけが右余白を使う（途中で終わる線のラベルはグラフの内側）
+  const edgeLabels = series.filter((s) => s.endLabel && lastIdx(s) === n - 1);
+  const layout = endLabelMargin(
+    edgeLabels.map((s) => s.endLabel),
+    LABEL_FONT,
+    W,
+  );
+  const ends = series.filter((s) => s.endLabel && (layout.show || lastIdx(s) < n - 1));
+  const m = { top: 12, right: layout.right, bottom: 26, left: 30 };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
@@ -156,8 +163,13 @@ function renderLineChart(container, opts) {
     );
   }
 
+  // 最新点（右端まで届いた線は、スマホ幅ではラベルなしで点だけ）
+  for (const s of series.filter((s) => s.endLabel && !ends.includes(s))) {
+    const i = lastIdx(s);
+    root.append(svg("circle", { class: `pt ${s.cls}`, cx: x(i), cy: y(s.values[i]), r: 4.5 }));
+  }
+
   // 最新点と右のラベル（重ならないようにずらす）
-  const lastIdx = (s) => s.values.findLastIndex((v) => v !== undefined);
   const pts = ends.map((s) => y(s.values[lastIdx(s)]));
   const labelYs = spreadLabels(pts, 14);
   ends.forEach((s, k) => {

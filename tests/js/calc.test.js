@@ -10,6 +10,7 @@ const {
   rightMargin,
   weekStart,
   monthTicks,
+  endLabelMargin,
 } = require("../../site/calc.js");
 
 test("niceMax は少し余裕のある切りのよい上限を返す", () => {
@@ -60,4 +61,14 @@ test("monthTicks は週の真ん中（木曜）が新しい月に入った週に
   assert.deepEqual(ticks[1], { i: 4, label: "10月" });
   assert.equal(ticks.length, 12);
   assert.equal(ticks.at(-1).label, "8月");
+});
+
+test("endLabelMargin はスマホ幅では右のラベルを出さず、余白を小さくする", () => {
+  const labels = ["茨城県 13.10", "全国 13.51"];
+  assert.deepEqual(endLabelMargin(labels, 12, 358), { show: false, right: 12 });
+  const pc = endLabelMargin(labels, 12, 800);
+  assert.equal(pc.show, true);
+  assert.equal(pc.right, rightMargin(labels, 12));
+  // 右端に置くラベルがなければ（グラフの内側に置くなら）余白はいらない
+  assert.deepEqual(endLabelMargin([], 12, 800), { show: true, right: 12 });
 });
