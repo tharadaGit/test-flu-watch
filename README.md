@@ -13,6 +13,8 @@ python scripts/fetch_flu.py  # 今シーズンのデータを取得して site/d
 pytest                    # テスト
 ruff check .              # リント
 ruff format .             # 整形
+node --check site/app.js  # ページのスクリプトの構文チェック
+python -m http.server -d site 8000  # http://localhost:8000 で表示を確認
 ```
 
 ## フォルダ

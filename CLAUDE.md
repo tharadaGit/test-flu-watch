@@ -4,11 +4,12 @@
 
 ## コマンド
 - テスト：`pytest`
-- リント：`ruff check .` / 整形：`ruff format .`（設定は `pyproject.toml`）
+- リント：`ruff check .` / 整形：`ruff format .`（設定は `pyproject.toml`）／JS：`node --check site/app.js`
+- 表示確認：`python -m http.server -d site 8000` ＋ Playwright でスマホ幅のスクリーンショット
 
 ## 構成
 - `scripts/fetch_flu.py`：JIHS の IDWR 速報 teiten.csv（Shift_JIS）を第36週から順に取得し `site/data/flu.json` を作る。標準ライブラリだけ。実行: `python scripts/fetch_flu.py`
-- `site/`：GitHub Pages で公開する静的ページ（ブラウザから JIHS を直接読まない。CORS のため）
+- `site/`：GitHub Pages で公開する静的ページ。`app.js` が `data/flu.json` を読み、SVG でグラフを描く（ブラウザから JIHS を直接読まない。CORS のため）
 - `tests/fixtures/`：テスト用の小さな見本データ。実データ丸ごとは置かない
 
 ## 作業環境

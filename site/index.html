@@ -3,9 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
   <title>インフルエンザ流行状況</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <p>準備中です（段階2で作ります）。</p>
+  <main>
+    <header>
+      <h1>インフルエンザ流行状況</h1>
+      <p class="sub" id="period">読み込み中…</p>
+    </header>
+
+    <section class="tiles" aria-label="最新週の定点当たり報告数">
+      <article class="tile" id="tile-ibaraki"></article>
+      <article class="tile" id="tile-national"></article>
+    </section>
+
+    <section class="card">
+      <h2>今シーズンの推移 <span class="unit">定点当たり報告数</span></h2>
+      <ul class="legend" aria-hidden="true">
+        <li><span class="swatch s-ibaraki"></span>茨城県</li>
+        <li><span class="swatch s-national"></span>全国</li>
+      </ul>
+      <div class="chart" id="chart"></div>
+      <details>
+        <summary>表で見る</summary>
+        <div class="table-wrap"><table id="table"></table></div>
+      </details>
+    </section>
+
+    <section class="notes">
+      <h2>見かた</h2>
+      <ul>
+        <li><b>定点当たり報告数</b>：指定された医療機関1か所あたりの1週間の患者報告数です。</li>
+        <li>1.0 以上で流行入り、10 以上で注意報レベル、30 以上で警報レベルが目安です。
+          正式な注意報・警報は保健所の地域ごとに出されるため、ここでの段階は県全体の平均による<b>目安</b>です。</li>
+        <li>速報値のため、後から修正されることがあります。2025年第15週に定点の基準が変わったため、それ以前のシーズンとは単純に比較できません。</li>
+        <li>出典：<a id="source" href="https://id-info.jihs.go.jp/surveillance/idwr/index.html">国立健康危機管理研究機構 感染症発生動向調査（IDWR）</a></li>
+      </ul>
+      <p class="sub" id="generated"></p>
+    </section>
+  </main>
+  <script src="app.js"></script>
 </body>
 </html>
