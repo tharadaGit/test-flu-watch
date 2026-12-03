@@ -63,7 +63,8 @@ function niceMax(v) {
 function renderChart(container, weeks, thresholds) {
   container.replaceChildren();
   const W = Math.max(container.clientWidth, 280);
-  const H = 240;
+  // スマホでは 240px、PC では横幅に合わせて最大 360px まで高くする
+  const H = Math.round(Math.min(360, Math.max(240, W * 0.42)));
   const m = { top: 12, right: 64, bottom: 26, left: 30 };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;

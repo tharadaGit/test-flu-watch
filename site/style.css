@@ -54,7 +54,7 @@ body {
   line-height: 1.6;
   -webkit-text-size-adjust: 100%;
 }
-main { max-width: 720px; margin: 0 auto; padding: 20px 16px 40px; }
+main { max-width: 880px; margin: 0 auto; padding: 20px 16px 40px; }
 h1 { font-size: 1.35rem; margin: 0; }
 h2 { font-size: 1rem; margin: 0 0 8px; }
 .sub { color: var(--text-2); font-size: 0.85rem; margin: 2px 0 0; }
@@ -128,3 +128,14 @@ th { color: var(--text-2); font-weight: normal; }
 .notes ul { padding-left: 1.2em; margin: 0; font-size: 0.85rem; }
 .notes li { margin-bottom: 6px; }
 .error { color: var(--status-warning); }
+
+/* PC など広い画面 */
+@media (min-width: 760px) {
+  main { padding-top: 32px; }
+  h1 { font-size: 1.6rem; }
+  .tiles { gap: 16px; }
+  .tile { padding: 16px 20px; }
+  .tile .value { font-size: 2.8rem; }
+  .card, .notes { padding: 20px 24px; }
+  .chart text, .chart .end-label { font-size: 12px; }
+}
