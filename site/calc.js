@@ -37,7 +37,7 @@ function rightMargin(labels, fontSize) {
 
 // 右端ラベルを出すか、と右余白。グラフの幅が狭い（スマホ）ときはラベルを出さず、
 // 線を広く見せる（値はタイルに、線の区別は凡例にある）
-const NARROW_CHART = 520;
+const NARROW_CHART = 640; // 大きめのスマホの横向き（〜600px 前後）でもラベルを出さない
 const MIN_RIGHT = 12;
 function endLabelMargin(edgeLabels, fontSize, chartWidth) {
   const show = chartWidth >= NARROW_CHART;

@@ -66,6 +66,7 @@ test("monthTicks は週の真ん中（木曜）が新しい月に入った週に
 test("endLabelMargin はスマホ幅では右のラベルを出さず、余白を小さくする", () => {
   const labels = ["茨城県 13.10", "全国 13.51"];
   assert.deepEqual(endLabelMargin(labels, 12, 358), { show: false, right: 12 });
+  assert.equal(endLabelMargin(labels, 12, 600).show, false); // スマホの横向き
   const pc = endLabelMargin(labels, 12, 800);
   assert.equal(pc.show, true);
   assert.equal(pc.right, rightMargin(labels, 12));
