@@ -1,0 +1,24 @@
+# push のたびにテストとリントを実行する
+name: テスト
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install pytest ruff
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -q
+      - run: node --check site/app.js

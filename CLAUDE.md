@@ -20,3 +20,7 @@
 - 段階は `docs/plan.md` の順に1つずつ。先にテストを書く
 - 流行の目安：流行開始 1.0、注意報 10、警報 30（定点当たり）
 - 2025年第15週に定点の基準が変わったため、それ以前との比較には注意書きを付ける
+
+## 自動化
+- `.github/workflows/update-and-deploy.yml`：毎朝データ取得→変化があればコミット→Pages に公開。main への push でも公開
+- `.github/workflows/ci.yml`：push ごとにテスト・リント

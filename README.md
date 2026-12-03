@@ -3,7 +3,8 @@
 全国と茨城県のインフルエンザ流行状況（定点当たり報告数）を、スマホで手軽に確認するためのページです。
 
 - データ：国立健康危機管理研究機構（JIHS）の感染症発生動向調査（IDWR）
-- 更新：GitHub Actions が週1回データを取得し、GitHub Pages で公開（段階3で設定）
+- 公開先：https://tharadagit.github.io/test-flu-watch/
+- 更新：GitHub Actions（`.github/workflows/update-and-deploy.yml`）が毎朝 7:23 にデータを確認し、新しい週があれば更新して公開します。Actions 画面の「データ更新と公開」→「Run workflow」で手動実行もできます
 
 ## 開発
 

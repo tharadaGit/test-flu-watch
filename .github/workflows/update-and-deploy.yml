@@ -1,0 +1,60 @@
+# 毎朝 JIHS の速報を確認し、新しい週があれば site/data/flu.json を更新して GitHub Pages に公開する。
+# main への push（ページの修正など）でも公開し直す。
+name: データ更新と公開
+
+on:
+  schedule:
+    - cron: "23 22 * * *" # 毎日 7:23（日本時間）。速報は週1回だが公開日がずれることがあるため毎日確認
+  workflow_dispatch: # Actions 画面から手動で実行できる
+  push:
+    branches: [main]
+    paths: ["site/**", "scripts/**", ".github/workflows/update-and-deploy.yml"]
+
+permissions:
+  contents: write # 更新したデータをコミットするため
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: データを取得
+        if: github.event_name != 'push'
+        run: python scripts/fetch_flu.py
+
+      - name: 新しい週があればコミット
+        if: github.event_name != 'push'
+        run: |
+          # 取得時刻だけの変化ではコミットしない（週の値が変わったときだけ）
+          if git diff --quiet -I '"generated_at"' -- site/data/flu.json; then
+            echo "データに変化なし"
+            git checkout -- site/data/flu.json
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add site/data/flu.json
+            latest=$(python -c 'import json; d = json.load(open("site/data/flu.json"))["latest"]; print("%d年第%d週" % (d["year"], d["week"]))')
+            git commit -m "データ更新: ${latest}"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
