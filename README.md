@@ -15,6 +15,7 @@ pytest                    # テスト
 ruff check .              # リント
 ruff format .             # 整形
 node --check site/app.js  # ページのスクリプトの構文チェック
+node --test tests/js/*.test.js  # 表示用の計算（site/calc.js）のテスト
 python -m http.server -d site 8000  # http://localhost:8000 で表示を確認
 ```
 

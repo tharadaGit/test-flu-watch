@@ -3,9 +3,12 @@ from pathlib import Path
 
 import pytest
 
+import fetch_flu
 from fetch_flu import (
     build_dataset,
+    build_season,
     csv_url,
+    http_fetch,
     next_week,
     parse_teiten,
     season_start,
@@ -87,3 +90,65 @@ def test_build_dataset_stops_at_first_missing_week():
 def test_build_dataset_errors_when_no_data():
     with pytest.raises(RuntimeError):
         build_dataset(lambda y, w: None, start=(2026, 36), generated_at="x")
+
+
+def test_build_season_uses_current_season_when_available():
+    files = {(2026, 36): load("2026-47-teiten.csv")}
+    data = build_season(lambda y, w: files.get((y, w)), date(2026, 12, 3), "x")
+    assert data["season"] == "2026/27"
+
+
+def test_build_season_falls_back_to_previous_season_before_week36_is_published():
+    # 2027年第36週（9月）になっても、第36週の速報はまだ出ていない
+    files = {(2026, 36): load("2026-47-teiten.csv")}
+    data = build_season(lambda y, w: files.get((y, w)), date(2027, 9, 8), "x")
+    assert data["season"] == "2026/27"
+
+
+@pytest.mark.parametrize("today", [date(2026, 12, 3), date(2027, 1, 13)])
+def test_build_season_does_not_fall_back_in_mid_season(today):
+    # シーズン途中に今シーズンのデータがないのは異常。前シーズンでごまかさずに失敗させる
+    files = {(2025, 36): load("2026-47-teiten.csv")}
+    with pytest.raises(RuntimeError):
+        build_season(lambda y, w: files.get((y, w)), today, "x")
+
+
+def test_build_season_errors_when_neither_season_has_data():
+    with pytest.raises(RuntimeError):
+        build_season(lambda y, w: None, date(2027, 9, 8), "x")
+
+
+class _Response:
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def read(self):
+        return b"ok"
+
+
+def test_http_fetch_retries_on_read_timeout(monkeypatch):
+    calls = []
+
+    def fake_urlopen(req, timeout):
+        calls.append(req.full_url)
+        if len(calls) == 1:
+            raise TimeoutError("timed out")
+        return _Response()
+
+    monkeypatch.setattr(fetch_flu.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(fetch_flu.time, "sleep", lambda s: None)
+    assert http_fetch(2026, 47) == b"ok"
+    assert len(calls) == 2
+
+
+def test_http_fetch_gives_up_after_retries(monkeypatch):
+    def fake_urlopen(req, timeout):
+        raise ConnectionResetError("reset")
+
+    monkeypatch.setattr(fetch_flu.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(fetch_flu.time, "sleep", lambda s: None)
+    with pytest.raises(ConnectionResetError):
+        http_fetch(2026, 47)

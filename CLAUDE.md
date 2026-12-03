@@ -3,7 +3,7 @@
 全国と茨城県のインフルエンザ定点当たり報告数を表示する静的ページ。計画と進捗は `docs/plan.md`。
 
 ## コマンド
-- テスト：`pytest`
+- テスト：`pytest` ／ JS：`node --test tests/js/*.test.js`（`site/calc.js` の計算）
 - リント：`ruff check .` / 整形：`ruff format .`（設定は `pyproject.toml`）／JS：`node --check site/app.js`
 - 表示確認：`python -m http.server -d site 8000` ＋ Playwright でスマホ幅と PC 幅（1440px）のスクリーンショット
 

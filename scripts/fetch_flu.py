@@ -24,6 +24,7 @@ ADVISORY = 10.0  # 注意報レベル
 WARNING = 30.0  # 警報レベル
 
 SEASON_START_WEEK = 36  # インフルエンザのシーズンは第36週から翌年第35週
+FALLBACK_WEEKS = 3  # 新シーズンの速報が出るまで前シーズンを表示する期間（週）
 BASE_URL = "https://id-info.jihs.go.jp/surveillance/idwr/provisional"
 SOURCE_PAGE = "https://id-info.jihs.go.jp/surveillance/idwr/index.html"
 DISEASE = "インフルエンザ"
@@ -131,6 +132,19 @@ def build_dataset(fetch: Fetch, start: tuple[int, int], generated_at: str) -> di
     }
 
 
+def build_season(fetch: Fetch, today: date, generated_at: str) -> dict:
+    """today のシーズンを取得する。新シーズンの第36週がまだ公開されていなければ
+    （毎年9月の約10日間）、前のシーズンを表示し続ける。"""
+    start = season_start(today)
+    try:
+        return build_dataset(fetch, start, generated_at)
+    except RuntimeError:
+        # シーズン途中でデータがないのは異常なので、始まりの数週だけ前シーズンに戻す
+        if not 0 <= today.isocalendar()[1] - SEASON_START_WEEK <= FALLBACK_WEEKS:
+            raise
+        return build_dataset(fetch, (start[0] - 1, SEASON_START_WEEK), generated_at)
+
+
 def http_fetch(year: int, week: int, retries: int = 3) -> bytes | None:
     """CSV を取得する。まだ公開されていない週（404）は None。"""
     url = csv_url(year, week)
@@ -144,7 +158,7 @@ def http_fetch(year: int, week: int, retries: int = 3) -> bytes | None:
                 return None
             if attempt == retries - 1:
                 raise
-        except urllib.error.URLError:
+        except OSError:  # 接続の失敗、読み込み途中のタイムアウトや切断（URLError を含む）
             if attempt == retries - 1:
                 raise
         time.sleep(2 * (attempt + 1))
@@ -154,7 +168,7 @@ def http_fetch(year: int, week: int, retries: int = 3) -> bytes | None:
 def main(argv: list[str]) -> None:
     output = Path(argv[1]) if len(argv) > 1 else DEFAULT_OUTPUT
     now = datetime.now(JST)
-    data = build_dataset(http_fetch, season_start(now.date()), now.isoformat(timespec="seconds"))
+    data = build_season(http_fetch, now.date(), now.isoformat(timespec="seconds"))
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     latest = data["latest"]

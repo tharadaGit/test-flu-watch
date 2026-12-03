@@ -45,7 +45,7 @@ function renderTile(target, name, cur, prev) {
   target.append(el("p", { class: "value" }, fmt(cur.per_sentinel)));
   if (prev) {
     const diff = cur.per_sentinel - prev.per_sentinel;
-    const dir = diff > 0.005 ? "up" : diff < -0.005 ? "down" : "flat";
+    const dir = deltaDir(diff);
     const arrow = { up: "↑", down: "↓", flat: "→" }[dir];
     const sign = diff > 0 ? "+" : "";
     target.append(
@@ -55,17 +55,20 @@ function renderTile(target, name, cur, prev) {
   target.append(badge(cur.level));
 }
 
-function niceMax(v) {
-  const steps = [5, 10, 15, 20, 30, 40, 50, 60, 80, 100];
-  return steps.find((s) => s >= v * 1.08) ?? Math.ceil(v / 20) * 20;
-}
+// 描き直すたびに、前回 document に付けたリスナーを外す
+let chartListeners = new AbortController();
 
 function renderChart(container, weeks, thresholds) {
+  chartListeners.abort();
+  chartListeners = new AbortController();
   container.replaceChildren();
   const W = Math.max(container.clientWidth, 280);
   // スマホでは 240px、PC では横幅に合わせて最大 360px まで高くする
   const H = Math.round(Math.min(360, Math.max(240, W * 0.42)));
-  const m = { top: 12, right: 64, bottom: 26, left: 30 };
+  const last = weeks[weeks.length - 1];
+  const endText = (s) => `${s.name} ${fmt(last[s.key].per_sentinel)}`;
+  // 右余白は最新点のラベルが収まる幅にする（値が 100 を超えてもはみ出さない）
+  const m = { top: 12, right: rightMargin(SERIES.map(endText), 12), bottom: 26, left: 30 };
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
 
@@ -111,18 +114,12 @@ function renderChart(container, weeks, thresholds) {
   }
 
   // 右端の直接ラベル（重ならないようにずらす）
-  const last = weeks[n - 1];
-  const labels = SERIES.map((s) => ({ s, v: last[s.key].per_sentinel, y: y(last[s.key].per_sentinel) }))
-    .sort((a, b) => a.y - b.y);
-  if (labels.length === 2 && labels[1].y - labels[0].y < 14) {
-    const mid = (labels[0].y + labels[1].y) / 2;
-    labels[0].y = mid - 7;
-    labels[1].y = mid + 7;
-  }
-  for (const l of labels) {
-    root.append(svg("circle", { class: `pt ${l.s.key}`, cx: x(n - 1), cy: y(l.v), r: 4.5 }));
-    root.append(svg("text", { class: "end-label", x: x(n - 1) + 9, y: l.y + 4 }, `${l.s.name} ${fmt(l.v)}`));
-  }
+  const ends = SERIES.map((s) => y(last[s.key].per_sentinel));
+  const labelYs = spreadLabels(ends, 14);
+  SERIES.forEach((s, k) => {
+    root.append(svg("circle", { class: `pt ${s.key}`, cx: x(n - 1), cy: ends[k], r: 4.5 }));
+    root.append(svg("text", { class: "end-label", x: x(n - 1) + 9, y: labelYs[k] + 4 }, endText(s)));
+  });
 
   // ホバー（タッチ）で値を表示
   const cross = svg("line", { class: "cross", y1: m.top, y2: m.top + ih, visibility: "hidden" });
@@ -169,7 +166,13 @@ function renderChart(container, weeks, thresholds) {
   };
   hit.addEventListener("pointermove", show);
   hit.addEventListener("pointerdown", show);
-  hit.addEventListener("pointerleave", hide);
+  // マウスは外に出たら消す。タッチは指を離しても残し、グラフの外をタップしたら消す
+  hit.addEventListener("pointerleave", (evt) => {
+    if (evt.pointerType === "mouse") hide();
+  });
+  document.addEventListener("pointerdown", (evt) => {
+    if (!container.contains(evt.target)) hide();
+  }, { signal: chartListeners.signal });
 }
 
 function renderTable(table, weeks) {
@@ -221,7 +224,7 @@ async function main() {
     document.getElementById("source").href = data.source;
     const gen = new Date(data.generated_at);
     document.getElementById("generated").textContent =
-      `データ取得：${gen.toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" })}`;
+      `データ更新：${gen.toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" })}`;
   } catch (err) {
     period.textContent = `データを読み込めませんでした（${err.message}）`;
     period.classList.add("error");
