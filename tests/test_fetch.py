@@ -1,0 +1,89 @@
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+from fetch_flu import (
+    build_dataset,
+    csv_url,
+    next_week,
+    parse_teiten,
+    season_start,
+)
+
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def load(name: str) -> bytes:
+    return (FIXTURES / name).read_bytes()
+
+
+def test_parse_teiten_reads_national_and_ibaraki():
+    week = parse_teiten(load("2026-47-teiten.csv"))
+    assert week["year"] == 2026
+    assert week["week"] == 47
+    assert week["start"] == "2026-11-16"
+    assert week["end"] == "2026-11-22"
+    assert week["national"] == {"count": 50406, "per_sentinel": 13.51, "level": "advisory"}
+    assert week["ibaraki"] == {"count": 891, "per_sentinel": 13.1, "level": "advisory"}
+
+
+def test_parse_teiten_handles_dash_and_year_crossing_period():
+    week = parse_teiten(load("2026-53-teiten.csv"))
+    assert (week["year"], week["week"]) == (2026, 53)
+    # 年をまたぐ週は開始日が前年になる（全角チルダも読める）
+    assert week["start"] == "2026-12-28"
+    assert week["end"] == "2027-01-03"
+    # 「-」は 0 として扱う
+    assert week["ibaraki"] == {"count": 0, "per_sentinel": 0.0, "level": "none"}
+
+
+def test_parse_teiten_rejects_unexpected_layout():
+    with pytest.raises(ValueError):
+        parse_teiten("見出しだけ\r\n".encode("cp932"))
+
+
+@pytest.mark.parametrize(
+    ("today", "expected"),
+    [
+        (date(2026, 12, 3), (2026, 36)),
+        (date(2026, 9, 1), (2026, 36)),  # 第36週の中
+        (date(2026, 8, 30), (2025, 36)),  # 第35週はまだ前のシーズン
+        (date(2027, 2, 10), (2026, 36)),
+    ],
+)
+def test_season_start(today, expected):
+    assert season_start(today) == expected
+
+
+def test_next_week_crosses_year_end():
+    assert next_week(2026, 47) == (2026, 48)
+    assert next_week(2026, 52) == (2026, 53)
+    assert next_week(2026, 53) == (2027, 1)  # 2026年は53週まである
+    assert next_week(2025, 52) == (2026, 1)  # 2025年は52週まで
+
+
+def test_csv_url():
+    assert csv_url(2027, 1) == (
+        "https://id-info.jihs.go.jp/surveillance/idwr/provisional/2027/01/2027-01-teiten.csv"
+    )
+
+
+def test_build_dataset_stops_at_first_missing_week():
+    files = {
+        (2026, 47): load("2026-47-teiten.csv"),
+    }
+
+    def fake_fetch(year, week):
+        return files.get((year, week))
+
+    data = build_dataset(fake_fetch, start=(2026, 47), generated_at="2026-12-03T00:00:00+09:00")
+    assert data["season"] == "2026/27"
+    assert data["generated_at"] == "2026-12-03T00:00:00+09:00"
+    assert [(w["year"], w["week"]) for w in data["weeks"]] == [(2026, 47)]
+    assert data["latest"]["week"] == 47
+
+
+def test_build_dataset_errors_when_no_data():
+    with pytest.raises(RuntimeError):
+        build_dataset(lambda y, w: None, start=(2026, 36), generated_at="x")

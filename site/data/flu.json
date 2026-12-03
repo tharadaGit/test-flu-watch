@@ -1,0 +1,220 @@
+{
+ "generated_at": "2026-12-03T17:22:35+09:00",
+ "source": "https://id-info.jihs.go.jp/surveillance/idwr/index.html",
+ "season": "2026/27",
+ "thresholds": {
+  "epidemic": 1.0,
+  "advisory": 10.0,
+  "warning": 30.0
+ },
+ "latest": {
+  "year": 2026,
+  "week": 47,
+  "start": "2026-11-16",
+  "end": "2026-11-22",
+  "national": {
+   "count": 50406,
+   "per_sentinel": 13.51,
+   "level": "advisory"
+  },
+  "ibaraki": {
+   "count": 891,
+   "per_sentinel": 13.1,
+   "level": "advisory"
+  }
+ },
+ "weeks": [
+  {
+   "year": 2026,
+   "week": 36,
+   "start": "2026-08-31",
+   "end": "2026-09-06",
+   "national": {
+    "count": 12299,
+    "per_sentinel": 3.29,
+    "level": "epidemic"
+   },
+   "ibaraki": {
+    "count": 386,
+    "per_sentinel": 5.68,
+    "level": "epidemic"
+   }
+  },
+  {
+   "year": 2026,
+   "week": 37,
+   "start": "2026-09-07",
+   "end": "2026-09-13",
+   "national": {
+    "count": 20697,
+    "per_sentinel": 5.54,
+    "level": "epidemic"
+   },
+   "ibaraki": {
+    "count": 670,
+    "per_sentinel": 9.85,
+    "level": "epidemic"
+   }
+  },
+  {
+   "year": 2026,
+   "week": 38,
+   "start": "2026-09-14",
+   "end": "2026-09-20",
+   "national": {
+    "count": 31428,
+    "per_sentinel": 8.48,
+    "level": "epidemic"
+   },
+   "ibaraki": {
+    "count": 916,
+    "per_sentinel": 13.47,
+    "level": "advisory"
+   }
+  },
+  {
+   "year": 2026,
+   "week": 39,
+   "start": "2026-09-21",
+   "end": "2026-09-27",
+   "national": {
+    "count": 26678,
+    "per_sentinel": 7.17,
+    "level": "epidemic"
+   },
+   "ibaraki": {
+    "count": 850,
+    "per_sentinel": 12.5,
+    "level": "advisory"
+   }
+  },
+  {
+   "year": 2026,
+   "week": 40,
+   "start": "2026-09-28",
+   "end": "2026-10-04",
+   "national": {
+    "count": 42320,
+    "per_sentinel": 11.35,
+    "level": "advisory"
+   },
+   "ibaraki": {
+    "count": 925,
+    "per_sentinel": 13.6,
+    "level": "advisory"
+   }
+  },
+  {
+   "year": 2026,
+   "week": 41,
+   "start": "2026-10-05",
+   "end": "2026-10-11",
+   "national": {
+    "count": 47746,
+    "per_sentinel": 12.81,
+    "level": "advisory"
+   },
+   "ibaraki": {
+    "count": 887,
+    "per_sentinel": 13.24,
+    "level": "advisory"
+   }
+  },
+  {
+   "year": 2026,
+   "week": 42,
+   "start": "2026-10-12",
+   "end": "2026-10-18",
+   "national": {
+    "count": 33864,
+    "per_sentinel": 9.08,
+    "level": "epidemic"
+   },
+   "ibaraki": {
+    "count": 658,
+    "per_sentinel": 9.82,
+    "level": "epidemic"
+   }
+  },
+  {
+   "year": 2026,
+   "week": 43,
+   "start": "2026-10-19",
+   "end": "2026-10-25",
+   "national": {
+    "count": 35440,
+    "per_sentinel": 9.49,
+    "level": "epidemic"
+   },
+   "ibaraki": {
+    "count": 550,
+    "per_sentinel": 8.09,
+    "level": "epidemic"
+   }
+  },
+  {
+   "year": 2026,
+   "week": 44,
+   "start": "2026-10-26",
+   "end": "2026-11-01",
+   "national": {
+    "count": 38205,
+    "per_sentinel": 10.26,
+    "level": "advisory"
+   },
+   "ibaraki": {
+    "count": 586,
+    "per_sentinel": 8.75,
+    "level": "epidemic"
+   }
+  },
+  {
+   "year": 2026,
+   "week": 45,
+   "start": "2026-11-02",
+   "end": "2026-11-08",
+   "national": {
+    "count": 41071,
+    "per_sentinel": 11.0,
+    "level": "advisory"
+   },
+   "ibaraki": {
+    "count": 764,
+    "per_sentinel": 11.24,
+    "level": "advisory"
+   }
+  },
+  {
+   "year": 2026,
+   "week": 46,
+   "start": "2026-11-09",
+   "end": "2026-11-15",
+   "national": {
+    "count": 44563,
+    "per_sentinel": 11.94,
+    "level": "advisory"
+   },
+   "ibaraki": {
+    "count": 951,
+    "per_sentinel": 13.99,
+    "level": "advisory"
+   }
+  },
+  {
+   "year": 2026,
+   "week": 47,
+   "start": "2026-11-16",
+   "end": "2026-11-22",
+   "national": {
+    "count": 50406,
+    "per_sentinel": 13.51,
+    "level": "advisory"
+   },
+   "ibaraki": {
+    "count": 891,
+    "per_sentinel": 13.1,
+    "level": "advisory"
+   }
+  }
+ ]
+}
