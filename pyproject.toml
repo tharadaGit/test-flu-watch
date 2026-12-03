@@ -1,0 +1,24 @@
+[project]
+name = "flu-watch"
+version = "0.1.0"
+description = "全国と茨城県のインフルエンザ流行状況（定点当たり報告数）を表示するツール"
+requires-python = ">=3.11"
+dependencies = []  # データ取得は標準ライブラリだけで行う
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+# E/W: pycodestyle, F: pyflakes, I: import順, B: よくあるバグ, UP: 新しい書き方, SIM: 簡略化
+select = ["E", "W", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["fetch_flu"]

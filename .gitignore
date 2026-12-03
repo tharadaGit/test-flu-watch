@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# 取得した元データの一時保存（生成物は site/data/ のみコミットする）
+raw/
+*.tmp
+
+# OS / エディタ
+.DS_Store
+.vscode/
+.idea/
+
+# 秘密情報
+.env
+.claude/settings.local.json
